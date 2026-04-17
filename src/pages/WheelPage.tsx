@@ -53,7 +53,7 @@ function describeSlice(startAngle: number, endAngle: number) {
 
 function WheelPage() {
   const navigate = useNavigate();
-  const { loadSeconds, setLoadSeconds } = useFlow();
+  const { setLoadSeconds } = useFlow();
 
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -167,9 +167,13 @@ function WheelPage() {
         </div>
 
         <div className="info-box">
-          <p>
-            Current selected wait time: <strong>{loadSeconds} seconds</strong>
-          </p>
+          {selectedValue !== null ? (
+            <p>
+              Current selected wait time:{" "}
+              <strong>{selectedValue} seconds</strong>
+            </p>
+          ) : null}
+
           <p className="wheel-helper-text">
             {isSpinning
               ? "Calibrating your inconvenience..."
