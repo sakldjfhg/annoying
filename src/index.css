@@ -1,114 +1,758 @@
-@import "tailwindcss";
-
 :root {
-    --text: #6b6375;
-    --text-h: #08060d;
-    --bg: #fff;
-    --border: #e5e4e7;
-    --code-bg: #f4f3ec;
-    --accent: #aa3bff;
-    --accent-bg: rgba(170, 59, 255, 0.1);
-    --accent-border: rgba(170, 59, 255, 0.5);
-    --social-bg: rgba(244, 243, 236, 0.5);
-    --shadow:
-        rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-    --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-    --heading: system-ui, "Segoe UI", Roboto, sans-serif;
-    --mono: ui-monospace, Consolas, monospace;
-
-    font: 18px/145% var(--sans);
-    letter-spacing: 0.18px;
-    color-scheme: light dark;
-    color: var(--text);
-    background: var(--bg);
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #f5f7fb;
+    background: radial-gradient(
+        circle at top,
+        #1c2541 0%,
+        #0b1020 45%,
+        #060816 100%
+    );
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-
-    @media (max-width: 1024px) {
-        font-size: 16px;
-    }
+    --card-bg: rgba(12, 18, 36, 0.82);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --muted: #a7b0c3;
+    --accent: #7c9cff;
+    --accent-hover: #96adff;
+    --danger: #ff7b91;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text: #9ca3af;
-        --text-h: #f3f4f6;
-        --bg: #16171d;
-        --border: #2e303a;
-        --code-bg: #1f2028;
-        --accent: #c084fc;
-        --accent-bg: rgba(192, 132, 252, 0.15);
-        --accent-border: rgba(192, 132, 252, 0.5);
-        --social-bg: rgba(47, 48, 58, 0.5);
-        --shadow:
-            rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-            rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-    }
-
-    #social .button-icon {
-        filter: invert(1) brightness(2);
-    }
-}
-
-#root {
-    width: 1126px;
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: center;
-    border-inline: 1px solid var(--border);
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
+* {
     box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+}
+
 body {
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background 0.15s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.button-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #eef2ff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.button-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+}
+
+.page-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.page-header {
+    margin-bottom: 1.5rem;
+}
+
+.page-eyebrow {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.page-header h1 {
     margin: 0;
+    font-size: 2rem;
 }
 
-h1,
-h2 {
-    font-family: var(--heading);
-    font-weight: 500;
-    color: var(--text-h);
+.page-subtitle {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
 }
 
-h1 {
-    font-size: 56px;
-    letter-spacing: -1.68px;
-    margin: 32px 0;
-    @media (max-width: 1024px) {
-        font-size: 36px;
-        margin: 20px 0;
+.page-content {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.field span {
+    font-size: 0.92rem;
+    color: #d8deea;
+}
+
+.field input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    padding: 0.95rem 1rem;
+    outline: none;
+}
+
+.field input::placeholder {
+    color: #96a0b5;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+}
+
+.button-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.button-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.info-box,
+.password-box,
+.progress-wrap {
+    border-radius: 16px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.password-box {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+.error-text {
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.95rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7c9cff 0%, #9d7cff 100%);
+    transition: width 0.1s linear;
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        padding: 1rem;
+    }
+
+    .page-card {
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 1.6rem;
     }
 }
-h2 {
-    font-size: 24px;
-    line-height: 118%;
-    letter-spacing: -0.24px;
-    margin: 0 0 8px;
-    @media (max-width: 1024px) {
-        font-size: 20px;
+
+.wheel-page {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.wheel-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-top: 1.25rem;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: 0.35rem;
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 30px solid #f8fafc;
+    z-index: 5;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.wheel-svg-wrap {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    transition: transform 4.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.34),
+        0 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+.wheel-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.wheel-svg-label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    fill: #0f172a;
+    user-select: none;
+}
+
+.wheel-inner-ring {
+    fill: #1d2740;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 6;
+}
+
+.wheel-inner-core {
+    fill: #0f172a;
+}
+
+.wheel-center-text {
+    fill: #f8fafc;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    user-select: none;
+}
+
+.wheel-helper-text {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+    .wheel-svg-wrap {
+        width: 280px;
+        height: 280px;
+    }
+
+    .wheel-svg-label {
+        font-size: 1rem;
     }
 }
-p {
+
+.blackjack-page {
+    display: grid;
+    gap: 1rem;
+}
+
+.blackjack-alert {
+    border-radius: 16px;
+    padding: 1rem;
+    background: rgba(255, 181, 72, 0.1);
+    border: 1px solid rgba(255, 181, 72, 0.35);
+    color: #ffe2a8;
+}
+
+.blackjack-board {
+    display: grid;
+    gap: 1rem;
+    border-radius: 18px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blackjack-hand-section {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.blackjack-label {
     margin: 0;
+    font-weight: 800;
+    color: #f4f7ff;
 }
 
-code,
-.counter {
-    font-family: var(--mono);
-    display: inline-flex;
-    border-radius: 4px;
-    color: var(--text-h);
+.blackjack-subtext {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
 }
 
-code {
-    font-size: 15px;
-    line-height: 135%;
-    padding: 4px 8px;
-    background: var(--code-bg);
+.blackjack-cards {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.playing-card {
+    width: 72px;
+    height: 102px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f4f8 100%);
+    border: 2px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem;
+    color: #0f172a;
+}
+
+.playing-card--hidden {
+    background: linear-gradient(180deg, #3553a6 0%, #20366d 100%);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: white;
+    display: grid;
+    place-items: center;
+}
+
+.playing-card-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.playing-card-rank {
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.playing-card-suit {
+    font-size: 1.5rem;
+    align-self: flex-end;
+    line-height: 1;
+}
+
+.playing-card-rank--red,
+.playing-card-suit--red {
+    color: #e04868;
+}
+
+@media (max-width: 640px) {
+    .playing-card {
+        width: 62px;
+        height: 90px;
+        padding: 0.45rem;
+    }
+
+    .playing-card-rank {
+        font-size: 1.05rem;
+    }
+
+    .playing-card-suit {
+        font-size: 1.3rem;
+    }
+}
+
+.blackjack-status-box--loss {
+    background: rgba(255, 123, 145, 0.1);
+    border: 1px solid rgba(255, 123, 145, 0.35);
+    color: #ffb8c5;
+}
+
+.blackjack-status-box--loss .wheel-helper-text {
+    color: #ffc7d1;
+}
+
+.horse-race-page {
+    display: grid;
+    gap: 1rem;
+}
+
+.horse-race-card {
+    border-radius: 18px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.horse-race-title {
+    margin: 0 0 1rem;
+    text-align: center;
+    color: #ffe24a;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.horse-race-track {
+    border-radius: 16px;
+    padding: 1rem;
+    background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+    border: 2px solid #f2d34d;
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.horse-race-lane-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0.5rem;
+    align-items: start;
+    margin-bottom: 0.75rem;
+}
+
+.horse-race-lane-row:last-child {
+    margin-bottom: 0;
+}
+
+.horse-race-lane-number {
+    padding-top: 0.35rem;
+    font-weight: 800;
+    color: #d4d8ff;
+    text-align: center;
+}
+
+.horse-race-lane-wrap {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.horse-race-lane {
+    position: relative;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid rgba(242, 211, 77, 0.95);
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+.horse-race-runner {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    transition: left 0.04s linear;
+    user-select: none;
+}
+
+.horse-race-name {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.horse-race-name--gold {
+    color: #ffe37a;
+}
+
+.horse-race-name--blue {
+    color: #8fd1ff;
+}
+
+.horse-race-name--purple {
+    color: #d6b3ff;
+}
+
+.horse-race-name--pink {
+    color: #ffb4cf;
+}
+
+.horse-race-name--green {
+    color: #b7ff8f;
+}
+
+.horse-race-controls {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: center;
+}
+
+.horse-race-select-label {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.horse-race-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: center;
+}
+
+.horse-pick-button {
+    background: linear-gradient(180deg, #e7eefc 0%, #cfd8ee 100%);
+    color: #1b2440;
+    min-width: 84px;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.horse-pick-button:hover {
+    background: linear-gradient(180deg, #f2f6ff 0%, #dce5fa 100%);
+}
+
+.horse-pick-button--selected {
+    outline: 3px solid rgba(124, 156, 255, 0.55);
+    background: linear-gradient(180deg, #ffffff 0%, #dce6ff 100%);
+}
+
+.horse-race-result {
+    width: 100%;
+    max-width: 430px;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.horse-race-result--loss {
+    background: rgba(255, 123, 145, 0.1);
+    border: 1px solid rgba(255, 123, 145, 0.35);
+    color: #ff9aad;
+}
+
+.horse-race-result--win {
+    background: rgba(108, 255, 168, 0.1);
+    border: 1px solid rgba(108, 255, 168, 0.35);
+    color: #b5ffd0;
+}
+
+.horse-race-attempts {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffe37a;
+}
+
+.horse-race-footer {
+    margin: 0;
+    text-align: center;
+    color: #ffe37a;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .horse-race-title {
+        font-size: 1.45rem;
+    }
+
+    .horse-race-lane {
+        height: 36px;
+    }
+
+    .horse-race-runner {
+        font-size: 1.35rem;
+    }
+
+    .horse-pick-button {
+        min-width: 72px;
+        padding: 0.72rem 0.8rem;
+    }
+
+    .horse-race-lane-row {
+        grid-template-columns: 38px 1fr;
+    }
+}
+
+.wordle-page {
+    display: grid;
+    gap: 1rem;
+}
+
+.wordle-alert {
+    border-radius: 16px;
+    padding: 1rem;
+    background: rgba(255, 181, 72, 0.1);
+    border: 1px solid rgba(255, 181, 72, 0.35);
+    color: #ffe2a8;
+}
+
+.wordle-board {
+    display: grid;
+    gap: 0.55rem;
+    justify-content: center;
+    padding: 0.5rem 0;
+}
+
+.wordle-row {
+    display: flex;
+    gap: 0.55rem;
+    justify-content: center;
+}
+
+.wordle-tile {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    display: grid;
+    place-items: center;
+    font-size: 1.45rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #f8fafc;
+}
+
+.wordle-tile--filled {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.wordle-tile--correct {
+    background: #4caf50;
+    border-color: #4caf50;
+    color: white;
+}
+
+.wordle-tile--present {
+    background: #d6a72c;
+    border-color: #d6a72c;
+    color: white;
+}
+
+.wordle-tile--absent {
+    background: #394150;
+    border-color: #394150;
+    color: white;
+}
+
+.wordle-keyboard {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.wordle-keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.wordle-key {
+    min-width: 38px;
+    padding: 0.8rem 0.7rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+.wordle-key:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.wordle-key--wide {
+    min-width: 120px;
+}
+
+.wordle-key--correct {
+    background: #4caf50;
+}
+
+.wordle-key--correct:hover {
+    background: #4caf50;
+}
+
+.wordle-key--present {
+    background: #d6a72c;
+}
+
+.wordle-key--present:hover {
+    background: #d6a72c;
+}
+
+.wordle-key--absent {
+    background: #394150;
+}
+
+.wordle-key--absent:hover {
+    background: #394150;
+}
+
+@media (max-width: 640px) {
+    .wordle-tile {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .wordle-key {
+        min-width: 32px;
+        padding: 0.7rem 0.55rem;
+        font-size: 0.92rem;
+    }
+
+    .wordle-key--wide {
+        min-width: 104px;
+    }
 }
